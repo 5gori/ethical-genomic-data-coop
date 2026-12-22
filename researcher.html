@@ -6,52 +6,71 @@
 <title>Request Cohort Access — AfriData Coop</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root { --teal: #0d9488; --teal-dark: #0f766e; --border: #e2e8f0; }
 body {
   margin: 0;
   font-family: 'Inter', system-ui, sans-serif;
   background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
   color: #0f172a;
+  min-height: 100vh;
 }
+nav { background:white; border-bottom:1px solid var(--border); padding:16px 0; }
+.nav-inner { max-width:600px; margin:0 auto; padding:0 24px; }
+.logo { font-weight:800; color:var(--teal); text-decoration:none; }
 .container {
   max-width: 560px;
-  margin: 50px auto;
+  margin: 40px auto 60px;
   background: white;
   padding: 40px;
   border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(13,148,136,0.12);
+  box-shadow: 0 20px 50px rgba(13,148,136,0.1);
+  border: 1px solid rgba(0,0,0,0.04);
 }
-h1 { color: #0d9488; margin-top: 0; }
-.form-group { margin: 18px 0; }
+h1 { color: var(--teal); margin-top: 0; }
+.form-group { margin: 20px 0; }
 label { display: block; font-weight: 500; margin-bottom: 6px; }
 input, textarea {
   width: 100%;
-  padding: 12px 14px;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
   font-size: 1rem;
   font-family: inherit;
+  transition: border 0.2s;
 }
-textarea { min-height: 120px; resize: vertical; }
+textarea { min-height: 130px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--teal); }
 button {
   width: 100%;
-  background: #0d9488;
+  background: var(--teal);
   color: white;
   border: none;
-  padding: 14px;
+  padding: 16px;
   border-radius: 12px;
   font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s;
 }
-button:hover { background: #0f766e; }
-a { color: #0d9488; text-decoration: none; }
-.note { background: #f1f5f9; padding: 14px; border-radius: 10px; font-size: 0.9rem; margin-top: 20px; }
+button:hover { background: var(--teal-dark); }
+a { color: var(--teal); text-decoration: none; font-weight: 500; }
+.note {
+  background: #f1f5f9;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  margin-top: 20px;
+  line-height: 1.5;
+}
 </style>
 </head>
 <body>
+<nav>
+  <div class="nav-inner"><a href="index.html" class="logo">AfriData Coop</a></div>
+</nav>
 <div class="container">
   <h1>Request Cohort Access</h1>
-  <p>Privacy-preserving federated query. 25% platform fee — rest goes to African contributors.</p>
+  <p>Privacy-preserving federated query. 25% platform fee — the rest goes directly to African contributors.</p>
   <form>
     <div class="form-group">
       <label>Organization / Lab</label>
@@ -65,12 +84,12 @@ a { color: #0d9488; text-decoration: none; }
       <label>Proposed Access Fee (USD)</label>
       <input type="number" value="75" min="10">
     </div>
-    <button type="button" onclick="alert('Request submitted (MVP).\nIn production: Grok matches cohorts → escrow via PayPal → federated result returned.')">Submit Request</button>
+    <button type="button" onclick="alert('Request submitted.\nIn production this triggers cohort matching, escrow, and a federated result.')">Submit Request</button>
   </form>
   <div class="note">
-    After submission you will receive a secure payment link (PayPal). Once paid, the federated query runs without raw data leaving source hospitals.
+    After submission you receive a secure payment link. Once paid, the query runs across hospital nodes without any raw data leaving the source.
   </div>
-  <p style="margin-top:24px;"><a href="index.html">← Back to home</a></p>
+  <p style="margin-top:28px;"><a href="index.html">← Back to home</a></p>
 </div>
 </body>
 </html>
