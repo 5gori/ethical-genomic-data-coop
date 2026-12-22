@@ -1,0 +1,7 @@
+# AfriData Coop utilities
+# Currently pure Python 3 — no external deps required for royalty_calculator.py
+# Future additions:
+# fastapi
+# uvicorn
+# supabase
+# paypal-checkout-serversdk
