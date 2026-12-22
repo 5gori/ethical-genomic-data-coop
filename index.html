@@ -3,54 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AfriData Coop - Ethical Genomic & Clinical Data Dividend</title>
+<title>AfriData Coop — Own Your Health Data. Earn the Dividend.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; }
-h1 { color: #0d9488; }
-.cta { background: #0d9488; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; margin: 10px 0; }
-.section { margin: 30px 0; }
+:root {
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --amber: #f59e0b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.hero {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+  color: white;
+  padding: 80px 20px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: pulse 8s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+}
+.hero p {
+  font-size: 1.25rem;
+  max-width: 640px;
+  margin: 0 auto 32px;
+  opacity: 0.95;
+}
+.btn {
+  display: inline-block;
+  background: white;
+  color: var(--teal-dark);
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.btn-secondary { background: transparent; color: white; border: 2px solid white; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin: -60px auto 60px;
+  position: relative;
+  z-index: 2;
+}
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-6px); }
+.card h3 { margin-top: 0; color: var(--teal); }
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat strong { display: block; font-size: 2rem; color: var(--teal); }
+section { padding: 60px 0; }
+.how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.step {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  border-left: 4px solid var(--teal);
+}
+footer {
+  background: #0f172a;
+  color: #94a3b8;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 0.9rem;
+}
+@media (max-width: 600px) {
+  .hero { padding: 60px 16px 80px; }
+  .cards { margin-top: -40px; }
+}
 </style>
 </head>
 <body>
-<h1>AfriData Coop</h1>
-<p><strong>Own your health data. Earn when it creates value.</strong></p>
-<p>A consented, federated cooperative where Africans share anonymized genomic & clinical data and receive royalties from pharma and research access.</p>
-
-<div class="section">
-<h2>For Citizens</h2>
-<ul>
-<li>Share anonymized data under clear consent</li>
-<li>Earn micro-royalties automatically</li>
-<li>Withdraw consent anytime</li>
-</ul>
-<a href="consent.html" class="cta">Join as Data Contributor</a>
+<div class="hero">
+  <div class="container">
+    <h1>AfriData Coop</h1>
+    <p>Africans own their health & genomic data. Share anonymously. Earn royalties when pharma and researchers access it.</p>
+    <a href="consent.html" class="btn">Join as Contributor</a>
+    <a href="researcher.html" class="btn btn-secondary">Request Data Access</a>
+  </div>
 </div>
 
-<div class="section">
-<h2>For Hospitals & Clinics</h2>
-<p>SaaS tools for consent management, federated analytics, and local insights without moving raw data.</p>
-<a href="#" class="cta">Hospital Pilot Signup</a>
-</div>
+<div class="container">
+  <div class="cards">
+    <div class="card">
+      <h3>For Citizens</h3>
+      <p>Consent once. Data stays private and federated. Receive automatic micro-royalties via M-Pesa or PayPal every time your cohort is used.</p>
+      <a href="consent.html" class="btn">Start Earning</a>
+    </div>
+    <div class="card">
+      <h3>For Hospitals</h3>
+      <p>Free SaaS dashboard for consent management and local analytics. Install a lightweight federated node. No raw data ever leaves your systems.</p>
+      <a href="#" class="btn">Pilot Signup</a>
+    </div>
+    <div class="card">
+      <h3>For Researchers & Pharma</h3>
+      <p>Privacy-preserving cohort queries. 20–30% platform fee. Remaining 70–80% flows directly to consenting African contributors.</p>
+      <a href="researcher.html" class="btn">Browse Cohorts</a>
+    </div>
+  </div>
 
-<div class="section">
-<h2>For Researchers & Pharma</h2>
-<p>Access privacy-preserving cohort queries. Pay per access — platform takes 20-30%, rest goes to contributors.</p>
-<a href="researcher.html" class="cta">Request Cohort Access</a>
-</div>
+  <div class="stats">
+    <div class="stat"><strong>70–80%</strong> Royalties to citizens</div>
+    <div class="stat"><strong>0</strong> Raw data movement</div>
+    <div class="stat"><strong>100%</strong> Verifiable consent</div>
+  </div>
 
-<div class="section">
-<h2>How It Works</h2>
-<ol>
-<li>Consent recorded with audit trail</li>
-<li>Data stays at source (federated)</li>
-<li>Queries matched & executed without raw PII movement</li>
-<li>Royalties distributed via PayPal / M-Pesa</li>
-</ol>
+  <section>
+    <h2 style="text-align:center;">How the Dividend Works</h2>
+    <div class="how">
+      <div class="step"><strong>1. Consent</strong><br>Plain-language, withdrawable consent recorded on-chain-style audit log.</div>
+      <div class="step"><strong>2. Federate</strong><br>Data never leaves the hospital. Only encrypted model updates or aggregate stats travel.</div>
+      <div class="step"><strong>3. Match</strong><br>Grok-powered matching finds relevant cohorts from research demand.</div>
+      <div class="step"><strong>4. Pay</strong><br>Automatic micro-payouts to contributors the moment access is granted.</div>
+    </div>
+  </section>
 </div>
 
 <footer>
-<p>Compliant with Kenya Data Protection Act 2019. ODPC registration required for operators.</p>
-<p>MVP built with connected tools. GitHub: 5gori/ethical-genomic-data-coop</p>
+  <p>Built for data sovereignty under Kenya’s Data Protection Act 2019. ODPC-compliant design.</p>
+  <p>Open source MVP — <a href="https://github.com/5gori/ethical-genomic-data-coop" style="color:#5eead4;">Star on GitHub</a> to help it go viral.</p>
 </footer>
 </body>
 </html>
