@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Request Cohort - AfriData Coop</title>
+<style>body{font-family:system-ui;max-width:700px;margin:40px auto;padding:20px;} .form-group{margin:15px 0;} button{background:#0d9488;color:white;padding:12px 24px;border:none;border-radius:6px;}</style>
+</head>
+<body>
+<h1>Request Federated Cohort Access</h1>
+<p>Describe your research criteria. Matching is done without moving raw data. Platform fee 25%.</p>
+<form>
+<div class="form-group"><label>Organization</label><br><input type="text" style="width:100%;padding:8px;"></div>
+<div class="form-group"><label>Research Criteria (e.g. diabetes, age 30-50, Kenyan ancestry)</label><br><textarea rows="5" style="width:100%;padding:8px;"></textarea></div>
+<div class="form-group"><label>Estimated Access Fee (USD)</label><br><input type="number" value="50" style="width:100%;padding:8px;"></div>
+<button type="button" onclick="alert('Request submitted (MVP). In production: Grok matches cohorts + Stripe/PayPal escrow.')">Submit Request</button>
+</form>
+<p>Payment link for pilot access will appear after form (use PayPal connector).</p>
+<p><a href="index.html">Back</a></p>
+</body>
+</html>
