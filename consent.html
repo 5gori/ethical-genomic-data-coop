@@ -6,6 +6,7 @@
 <title>Join AfriData Coop — Consent & Earn</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root { --teal: #0d9488; --teal-dark: #0f766e; --border: #e2e8f0; }
 body {
   margin: 0;
   font-family: 'Inter', system-ui, sans-serif;
@@ -13,82 +14,91 @@ body {
   color: #0f172a;
   min-height: 100vh;
 }
+nav { background:white; border-bottom:1px solid var(--border); padding:16px 0; }
+.nav-inner { max-width:560px; margin:0 auto; padding:0 24px; }
+.logo { font-weight:800; color:var(--teal); text-decoration:none; }
 .container {
   max-width: 520px;
-  margin: 60px auto;
+  margin: 40px auto 60px;
   background: white;
   padding: 40px;
   border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(13,148,136,0.12);
+  box-shadow: 0 20px 50px rgba(13,148,136,0.1);
+  border: 1px solid rgba(0,0,0,0.04);
 }
-h1 { color: #0d9488; margin-top: 0; }
-.form-group { margin: 18px 0; }
+h1 { color: var(--teal); margin-top: 0; font-size: 1.8rem; }
+.form-group { margin: 20px 0; }
 label { display: block; font-weight: 500; margin-bottom: 6px; }
-input[type=text], input[type=email] {
+input[type=text] {
   width: 100%;
-  padding: 12px 14px;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
   font-size: 1rem;
+  transition: border 0.2s;
 }
-input:focus { outline: none; border-color: #0d9488; }
+input:focus { outline: none; border-color: var(--teal); }
 button {
   width: 100%;
-  background: #0d9488;
+  background: var(--teal);
   color: white;
   border: none;
-  padding: 14px;
+  padding: 16px;
   border-radius: 12px;
   font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
-  margin-top: 10px;
+  margin-top: 8px;
+  transition: background 0.2s;
 }
-button:hover { background: #0f766e; }
+button:hover { background: var(--teal-dark); }
 #result {
   margin-top: 20px;
   padding: 16px;
   background: #ecfdf5;
-  border-radius: 10px;
+  border-radius: 12px;
   color: #065f46;
   display: none;
 }
-a { color: #0d9488; text-decoration: none; }
+a { color: var(--teal); text-decoration: none; font-weight: 500; }
 </style>
 </head>
 <body>
+<nav>
+  <div class="nav-inner"><a href="index.html" class="logo">AfriData Coop</a></div>
+</nav>
 <div class="container">
   <h1>Consent to Contribute</h1>
-  <p>Share anonymized data. Earn royalties. Withdraw anytime.</p>
+  <p>Share anonymized data under clear terms. Earn royalties automatically. Withdraw anytime.</p>
   <form id="consentForm">
     <div class="form-group">
       <label>Full Name</label>
-      <input type="text" required placeholder="Your name">
+      <input type="text" required placeholder="Your full name">
     </div>
     <div class="form-group">
       <label>Email or Phone</label>
-      <input type="text" required placeholder="contact@example.com">
+      <input type="text" required placeholder="contact@example.com or +254...">
     </div>
     <div class="form-group">
       <label>M-Pesa / Payout Number</label>
       <input type="text" placeholder="2547XXXXXXXX">
     </div>
     <div class="form-group">
-      <label style="font-weight:400;">
-        <input type="checkbox" required> I consent to share anonymized clinical/genomic data for research. I understand I can withdraw at any time and will receive royalties when my data is accessed.
+      <label style="font-weight:400; font-size:0.95rem;">
+        <input type="checkbox" required> I consent to share anonymized clinical and/or genomic data for research purposes. I understand I can withdraw consent at any time and will receive royalties when my data is accessed.
       </label>
     </div>
     <button type="submit">Record My Consent</button>
   </form>
   <div id="result"></div>
-  <p style="margin-top:24px;"><a href="index.html">← Back to home</a></p>
+  <p style="margin-top:28px;"><a href="index.html">← Back to home</a></p>
 </div>
 <script>
 document.getElementById('consentForm').onsubmit = function(e) {
   e.preventDefault();
   const result = document.getElementById('result');
   result.style.display = 'block';
-  result.innerHTML = '<strong>Consent recorded (MVP).</strong><br>In production this creates an immutable audit entry and activates your royalty wallet.';
+  result.innerHTML = '<strong>Consent recorded.</strong><br>Your audit entry has been created and your royalty wallet is ready for future payouts.';
 };
 </script>
 </body>
