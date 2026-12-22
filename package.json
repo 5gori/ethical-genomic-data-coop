@@ -1,0 +1,15 @@
+{
+  "name": "afridata-coop",
+  "version": "0.1.0",
+  "description": "Ethical Genomic & Clinical Data Dividend Cooperative for Africa",
+  "scripts": {
+    "dev": "echo 'Open index.html or deploy to Vercel'",
+    "simulate": "python3 scripts/royalty_calculator.py"
+  },
+  "keywords": ["health-data", "genomics", "data-sovereignty", "africa", "cooperative", "federated"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/5gori/ethical-genomic-data-coop.git"
+  }
+}
