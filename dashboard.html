@@ -6,22 +6,39 @@
 <title>Contributor Dashboard — AfriData Coop</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body { margin:0; font-family:'Inter',system-ui,sans-serif; background:#f8fafc; color:#0f172a; }
-.header { background:linear-gradient(135deg,#0f766e,#14b8a6); color:white; padding:40px 20px; text-align:center; }
-.container { max-width:900px; margin:0 auto; padding:20px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin:30px 0; }
-.card { background:white; border-radius:16px; padding:24px; box-shadow:0 8px 30px rgba(0,0,0,0.06); }
-.card h3 { margin:0 0 8px; color:#0d9488; }
-.big { font-size:2.2rem; font-weight:800; color:#0f766e; }
-.tx { border-bottom:1px solid #e2e8f0; padding:12px 0; display:flex; justify-content:space-between; }
-button { background:#0d9488; color:white; border:none; padding:12px 24px; border-radius:10px; cursor:pointer; font-weight:600; }
-button:hover { background:#0f766e; }
+:root { --teal: #0d9488; --teal-dark: #0f766e; --bg: #f8fafc; --card: #fff; --border: #e2e8f0; }
+body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:#0f172a; }
+nav { background:white; border-bottom:1px solid var(--border); padding:16px 0; position:sticky; top:0; z-index:10; }
+.nav-inner { max-width:1000px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; }
+.logo { font-weight:800; color:var(--teal); text-decoration:none; }
+.header { background:linear-gradient(135deg,#0f766e,#14b8a6); color:white; padding:60px 20px; text-align:center; }
+.container { max-width:1000px; margin:0 auto; padding:24px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin:32px 0; }
+.card { background:var(--card); border-radius:16px; padding:28px; box-shadow:0 8px 30px rgba(0,0,0,0.06); border:1px solid rgba(0,0,0,0.03); }
+.card h3 { margin:0 0 12px; color:var(--teal); font-size:1rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; }
+.big { font-size:2.6rem; font-weight:800; color:var(--teal-dark); }
+.tx { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--border); }
+.tx:last-child { border-bottom:none; }
+.tx strong { color:#059669; }
+button {
+  background:var(--teal); color:white; border:none; padding:14px 28px;
+  border-radius:12px; cursor:pointer; font-weight:600; font-size:1rem;
+  margin-top:16px; transition:background 0.2s;
+}
+button:hover { background:var(--teal-dark); }
+a { color:var(--teal); text-decoration:none; font-weight:500; }
 </style>
 </head>
 <body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">AfriData Coop</a>
+    <a href="index.html">Home</a>
+  </div>
+</nav>
 <div class="header">
   <h1>Your Royalty Dashboard</h1>
-  <p>Live simulation of contributor earnings</p>
+  <p>Real-time view of contributor earnings</p>
 </div>
 <div class="container">
   <div class="grid">
@@ -34,11 +51,11 @@ button:hover { background:#0f766e; }
     <div id="events"></div>
     <button onclick="simulate()">Simulate New Access</button>
   </div>
-  <p style="margin-top:30px;"><a href="index.html" style="color:#0d9488;">← Back</a></p>
+  <p style="margin-top:32px;"><a href="index.html">← Back to home</a></p>
 </div>
 <script>
-let total = 12.45;
-let month = 4.20;
+let total = 18.75;
+let month = 6.40;
 function update() {
   document.getElementById('total').textContent = '$' + total.toFixed(2);
   document.getElementById('month').textContent = '$' + month.toFixed(2);
@@ -46,19 +63,20 @@ function update() {
 function addEvent(amount) {
   const div = document.createElement('div');
   div.className = 'tx';
-  div.innerHTML = `<span>Pharma cohort query</span><strong>+$${amount.toFixed(2)}</strong>`;
+  div.innerHTML = `<span>Cohort access — Pharma partner</span><strong>+$${amount.toFixed(2)}</strong>`;
   document.getElementById('events').prepend(div);
 }
 function simulate() {
-  const amt = (Math.random() * 3 + 0.5);
+  const amt = +(Math.random() * 2.8 + 0.4).toFixed(2);
   total += amt;
   month += amt;
   update();
   addEvent(amt);
 }
 update();
+addEvent(2.35);
+addEvent(1.90);
 addEvent(2.15);
-addEvent(1.80);
 </script>
 </body>
 </html>
